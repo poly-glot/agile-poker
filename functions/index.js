@@ -1,11 +1,13 @@
 const { onCall, HttpsError } = require('firebase-functions/v2/https')
 const { onSchedule } = require('firebase-functions/v2/scheduler')
+const { setGlobalOptions } = require('firebase-functions/v2')
 const { initializeApp } = require('firebase-admin/app')
 const { getAuth } = require('firebase-admin/auth')
 const { getDatabase } = require('firebase-admin/database')
 const { v4: uuid } = require('uuid')
 
 initializeApp()
+setGlobalOptions({ serviceAccount: 'agile-poker-runtime@firebase-cloud-491613.iam.gserviceaccount.com' })
 
 // Only enforce App Check in production (emulator doesn't support it)
 const isEmulator = process.env.FUNCTIONS_EMULATOR === 'true'
@@ -14,9 +16,11 @@ const isEmulator = process.env.FUNCTIONS_EMULATOR === 'true'
 // while the admin SDK auto-generates a different namespace from the project ID.
 // Use an explicit URL so both sides share the same database.
 const emulatorDbUrl = 'http://localhost:9001?ns=demo-agile-poker'
+const productionDbUrl = 'https://agile-poker-junaid.europe-west1.firebasedatabase.app'
+const UID_PREFIX = 'agile_'
 
 function db () {
-  return isEmulator ? getDatabase(undefined, emulatorDbUrl) : getDatabase()
+  return getDatabase(undefined, isEmulator ? emulatorDbUrl : productionDbUrl)
 }
 const region = 'europe-west1'
 
@@ -35,7 +39,7 @@ exports.login = onCall(
       throw new HttpsError('failed-precondition', 'revealPoints is a reserved username. Please choose some thing else.')
     }
 
-    const token = await getAuth().createCustomToken(username)
+    const token = await getAuth().createCustomToken(UID_PREFIX + username)
 
     return {
       token
@@ -98,11 +102,7 @@ exports.requestAdminPromotion = onCall(
     }
 
     // Count current room members to know total voters
-    const today = new Date()
-    const year = today.getUTCFullYear()
-    const month = today.getUTCMonth() + 1
-    const day = today.getUTCDate()
-    const yearMonthDay = year + (month < 10 ? '0' + month : month) + (day < 10 ? '0' + day : day)
+    const yearMonthDay = new Date().toISOString().slice(0, 10).replaceAll('-', '')
 
     const roomSnapshot = await database.ref(`storyPoints/${yearMonthDay}/${roomId}`).get()
     if (!roomSnapshot.exists()) {
@@ -313,11 +313,7 @@ exports.cleanup = onSchedule(
   },
   async () => {
     try {
-      const today = new Date()
-      const year = today.getUTCFullYear()
-      const month = today.getUTCMonth() + 1
-      const day = today.getUTCDate()
-      const yearMonthDay = year + (month < 10 ? '0' + month : month) + (day < 10 ? '0' + day : day)
+      const yearMonthDay = new Date().toISOString().slice(0, 10).replaceAll('-', '')
 
       console.log(`Starting cleanup for date: ${yearMonthDay}`)
 

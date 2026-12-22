@@ -5,6 +5,7 @@ import functionsTest from 'firebase-functions-test'
 import { login, createRoom, cleanup } from './index.js'
 
 const test = functionsTest()
+const DATABASE_URL = 'https://agile-poker-junaid.europe-west1.firebasedatabase.app'
 
 describe('Firebase Cloud functions', () => {
   afterAll(async () => {
@@ -37,6 +38,13 @@ describe('Firebase Cloud functions', () => {
       it('When username contains non-alpha characters', async () => {
         await expect(loginFunction({ data: { username: 'name!' } })).rejects.toThrow()
       })
+    })
+
+    it('Should prefix the user id so it cannot match a user of another app', async () => {
+      const { token } = await loginFunction({ data: { username: 'name' } })
+      const { uid } = JSON.parse(Buffer.from(token.split('.')[1], 'base64url'))
+
+      expect(uid).toBe('agile_name')
     })
 
     it('Should provide a token for valid username', async () => {
@@ -73,12 +81,7 @@ describe('Firebase Cloud functions', () => {
       cleanupFunction = test.wrap(cleanup)
 
       // Today Key
-      const today = new Date()
-      const year = today.getUTCFullYear()
-      const month = today.getUTCMonth() + 1
-      const day = today.getUTCDate()
-
-      yearMonthDay = year + (month < 10 ? '0' + month : month) + (day < 10 ? '0' + day : day)
+      yearMonthDay = new Date().toISOString().slice(0, 10).replaceAll('-', '')
 
       // Test data
       const testData = {}
@@ -91,12 +94,12 @@ describe('Firebase Cloud functions', () => {
       testData[`storyPoints/${yearMonthDay}/DA761233-ED42-11CE-BACD-00AA0057C125/userY`] = 5
       testData[`storyPoints/${yearMonthDay}/DA761233-ED42-11CE-BACD-00AA0057C125/userZ`] = 8
 
-      await getDatabase().ref().update(testData)
+      await getDatabase(undefined, DATABASE_URL).ref().update(testData)
     })
 
     it('Should remove all historic data except today', async () => {
       await cleanupFunction({})
-      const snapshot = await getDatabase().ref('storyPoints').get()
+      const snapshot = await getDatabase(undefined, DATABASE_URL).ref('storyPoints').get()
       const data = snapshot.val()
       const keys = Object.keys(data)
 

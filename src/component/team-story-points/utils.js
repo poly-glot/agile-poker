@@ -1,5 +1,11 @@
 import { StoryPoints } from './index'
 
+const UID_PREFIX = /^agile_/
+
+export function toDisplayName (uid) {
+  return uid.replace(UID_PREFIX, '')
+}
+
 /**
  * Sort list by highest story points
  *

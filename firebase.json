@@ -1,11 +1,19 @@
 {
-  "database": {
-    "rules": "database.rules.json"
-  },
-  "functions": {
-    "source": "functions"
-  },
+  "database": [
+    {
+      "instance": "agile-poker-junaid",
+      "rules": "database.rules.json"
+    }
+  ],
+  "functions": [
+    {
+      "codebase": "agile-poker",
+      "prefix": "agile",
+      "source": "functions"
+    }
+  ],
   "hosting": {
+    "site": "agile-poker-junaid",
     "public": "dist",
     "ignore": [
       "firebase.json",

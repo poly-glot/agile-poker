@@ -2,7 +2,7 @@ import { initializeApp, getApp } from 'firebase/app'
 import { getAuth, connectAuthEmulator } from 'firebase/auth'
 import { getDatabase, connectDatabaseEmulator } from 'firebase/database'
 import { getFunctions, connectFunctionsEmulator } from 'firebase/functions'
-import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check'
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check'
 
 // Enable emulator mode when VITE_USE_EMULATORS is set (via .env.development)
 // or when running Vite dev server (import.meta.env.DEV)
@@ -17,14 +17,11 @@ const testAppCheckLocally = import.meta.env.DEV && import.meta.env.VITE_TEST_APP
 
 // Production Firebase config
 const productionConfig = {
-  apiKey: 'AIzaSyBn8POCZdoWzsxN7OEBXnH863pdpboqeaA',
-  appId: '1:56845607283:web:d515660e7dfba186dde506',
-  authDomain: 'agile0.firebaseapp.com',
-  databaseURL: 'https://agile0-default-rtdb.europe-west1.firebasedatabase.app',
-  measurementId: 'G-YQV35JRDBR',
-  messagingSenderId: '56845607283',
-  projectId: 'agile0',
-  storageBucket: 'agile0.appspot.com'
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  appId: '1:563789376070:web:32494cf1048995eaf07847',
+  authDomain: 'fir-cloud-491613.firebaseapp.com',
+  databaseURL: 'https://agile-poker-junaid.europe-west1.firebasedatabase.app',
+  projectId: 'firebase-cloud-491613'
 }
 
 // Emulator config uses demo project
@@ -56,7 +53,7 @@ if (!isEmulatorMode || testAppCheckLocally) {
 
   try {
     initializeAppCheck(app, {
-      provider: new ReCaptchaV3Provider('6LdDSVofAAAAAOCVXxuoWUdAcjrTC1Oey4P_4j5d'),
+      provider: new ReCaptchaEnterpriseProvider('6Lev8E0uAAAAABC1Zj3AqYvn4sOI9aEPpfU0BSio'),
       isTokenAutoRefreshEnabled: true
     })
   } catch (error) {

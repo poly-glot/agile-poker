@@ -1,7 +1,7 @@
 import { getAuth } from 'firebase/auth'
 import database from '../database'
 import AlertService from '../../component/alert/alert'
-import { showLanding, isLandingVisible } from '../../component/landing'
+import { showLanding } from '../../component/landing'
 
 /**
  * Request user to provide
@@ -12,7 +12,7 @@ export class AuthDialog {
       const hasRoomId = new URLSearchParams(window.location.search).has('roomId')
       if (hasRoomId) {
         this.show()
-      } else {
+      } else if (this.isNotDisplayed()) {
         showLanding()
       }
     } else {

@@ -1,5 +1,12 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { isPointed, isPointReveal, sortListByHighestStoryPoints, groupByStoryPoints } from './utils'
+import { isPointed, isPointReveal, sortListByHighestStoryPoints, groupByStoryPoints, toDisplayName } from './utils'
+
+describe('utils.toDisplayName()', () => {
+  it('Hides the app prefix and leaves the rest of the name alone', () => {
+    expect(toDisplayName('agile_Junaid')).toBe('Junaid')
+    expect(toDisplayName('my agile_team')).toBe('my agile_team')
+  })
+})
 
 describe('utils.isPointed()', () => {
   describe.each`

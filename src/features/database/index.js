@@ -39,12 +39,12 @@ export class RealtimeDatabase {
     return new Promise((resolve, reject) => {
       (async () => {
         const functions = getFunctions(getApp(), FUNCTIONS_REGION)
-        const loginFunction = httpsCallable(functions, 'login')
+        const loginFunction = httpsCallable(functions, 'agile-login')
 
         try {
           const auth = getAuth()
           const { data: { token } } = await loginFunction({ username })
-          signInWithCustomToken(auth, token)
+          await signInWithCustomToken(auth, token)
           await updateProfile(auth.currentUser, { displayName: username })
           resolve(true)
         } catch (err) {
@@ -67,13 +67,12 @@ export class RealtimeDatabase {
     return new Promise((resolve, reject) => {
       (async () => {
         const functions = getFunctions(getApp(), FUNCTIONS_REGION)
-        const loginFunction = httpsCallable(functions, 'createRoom')
+        const loginFunction = httpsCallable(functions, 'agile-createRoom')
 
         try {
           const auth = getAuth()
-          const { data: { token, uid, roomId } } = await loginFunction()
+          const { data: { token, roomId } } = await loginFunction()
           await signInWithCustomToken(auth, token)
-          await updateProfile(auth.currentUser, { displayName: uid })
           resolve(roomId)
         } catch (err) {
           reject(err.message)
@@ -83,12 +82,7 @@ export class RealtimeDatabase {
   }
 
   async signIntoRoom (roomId, uid) {
-    const today = new Date()
-    const year = today.getUTCFullYear()
-    const month = today.getUTCMonth() + 1
-    const day = today.getUTCDate()
-
-    const yearMonthDay = year + (month < 10 ? '0' + month : month) + (day < 10 ? '0' + day : day)
+    const yearMonthDay = new Date().toISOString().slice(0, 10).replaceAll('-', '')
     const db = getDatabase()
 
     this.roomKey = `storyPoints/${yearMonthDay}/${roomId}`

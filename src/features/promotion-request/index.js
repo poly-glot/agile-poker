@@ -87,7 +87,7 @@ export class PromotionRequest {
 
     try {
       const functions = getFunctions(getApp(), FUNCTIONS_REGION)
-      const requestFn = httpsCallable(functions, 'requestAdminPromotion')
+      const requestFn = httpsCallable(functions, 'agile-requestAdminPromotion')
       const { data: result } = await requestFn({ roomId: this.currentRoomId })
       AlertService.announce('Admin promotion request submitted')
 
@@ -141,7 +141,7 @@ export class PromotionRequest {
 
     try {
       const functions = getFunctions(getApp(), FUNCTIONS_REGION)
-      const voteFn = httpsCallable(functions, 'voteOnPromotion')
+      const voteFn = httpsCallable(functions, 'agile-voteOnPromotion')
       await voteFn({ roomId: this.currentRoomId, vote: approve })
     } catch (err) {
       const message = err.message || 'Failed to submit vote'
@@ -157,7 +157,7 @@ export class PromotionRequest {
 
     try {
       const functions = getFunctions(getApp(), FUNCTIONS_REGION)
-      const resolveFn = httpsCallable(functions, 'resolvePromotion')
+      const resolveFn = httpsCallable(functions, 'agile-resolvePromotion')
       await resolveFn({ roomId: this.currentRoomId })
     } catch {
       // Resolution may have already happened via early majority
@@ -366,7 +366,7 @@ export class PromotionRequest {
         if (!token) {
           // Non-immediate resolution: token not in data, claim it from the server
           const functions = getFunctions(getApp(), FUNCTIONS_REGION)
-          const claimFn = httpsCallable(functions, 'claimAdminToken')
+          const claimFn = httpsCallable(functions, 'agile-claimAdminToken')
           const { data: claimResult } = await claimFn({ roomId: this.currentRoomId })
           token = claimResult.token
         }
