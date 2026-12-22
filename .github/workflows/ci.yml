@@ -52,12 +52,7 @@ jobs:
         run: npm run build:e2e
 
       - name: Cypress run
-        uses: cypress-io/github-action@v6
-        with:
-          record: true
-          start: npm run serve
-          wait-on: 'http://localhost:5002'
-          command-prefix: 'percy exec -- npx'
+        run: npx percy exec -- firebase emulators:exec --project demo-agile-poker --only auth,database,functions,hosting "npx cypress run --record"
         env:
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
