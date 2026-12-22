@@ -8,7 +8,6 @@
   "functions": [
     {
       "codebase": "agile-poker",
-      "prefix": "agile",
       "source": "functions"
     }
   ],

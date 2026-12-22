@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterAll } from 'vitest'
 import { getDatabase } from 'firebase-admin/database'
 import { getApp, deleteApp } from 'firebase-admin/app'
 import functionsTest from 'firebase-functions-test'
-import { login, createRoom, cleanup } from './index.js'
+import { login, createRoom, cleanup } from './poker.js'
 
 const test = functionsTest()
 const DATABASE_URL = 'https://agile-poker-junaid.europe-west1.firebasedatabase.app'
