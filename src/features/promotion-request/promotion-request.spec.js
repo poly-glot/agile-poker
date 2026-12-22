@@ -217,7 +217,7 @@ describe('PromotionRequest', () => {
       instance.currentRoomId = 'room-123'
       await instance.vote(true)
 
-      expect(httpsCallable).toHaveBeenCalledWith(expect.anything(), 'voteOnPromotion')
+      expect(httpsCallable).toHaveBeenCalledWith(expect.anything(), 'agile-voteOnPromotion')
       expect(mockFn).toHaveBeenCalledWith({ roomId: 'room-123', vote: true })
     })
 
@@ -252,7 +252,7 @@ describe('PromotionRequest', () => {
       instance.currentRoomId = 'room-123'
       await instance.triggerResolve()
 
-      expect(httpsCallable).toHaveBeenCalledWith(expect.anything(), 'resolvePromotion')
+      expect(httpsCallable).toHaveBeenCalledWith(expect.anything(), 'agile-resolvePromotion')
       expect(mockFn).toHaveBeenCalledWith({ roomId: 'room-123' })
     })
 

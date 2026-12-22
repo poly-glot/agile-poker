@@ -6,7 +6,7 @@ import { StoryPoints, TeamStoryPoints } from '../../component/team-story-points'
 import pokerCards from '../../component/poker-cards'
 import toolbar from '../toolbar'
 import promotionRequest from '../promotion-request'
-import { isNotPointed } from '../../component/team-story-points/utils'
+import { isNotPointed, toDisplayName } from '../../component/team-story-points/utils'
 
 export class StoryPointScreen {
   constructor () {
@@ -104,7 +104,7 @@ export class StoryPointScreen {
         }
 
         return {
-          ...item,
+          name: toDisplayName(item.name),
           points
         }
       })

@@ -339,7 +339,7 @@ The application implements multiple layers of security.
 
 ### App Check
 
-- **Provider:** reCAPTCHA v3
+- **Provider:** reCAPTCHA Enterprise score key, created in `firebase-cloud` Terraform
 - **Enforcement:** All Cloud Functions require a valid App Check token.
 - **Effect:** Blocks unauthorized API calls from non-browser clients.
 
