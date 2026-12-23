@@ -3,7 +3,7 @@ const { onSchedule } = require('firebase-functions/v2/scheduler')
 const { setGlobalOptions } = require('firebase-functions/v2')
 const { initializeApp } = require('firebase-admin/app')
 const { getAuth } = require('firebase-admin/auth')
-const { getDatabase } = require('firebase-admin/database')
+const { getDatabaseWithUrl } = require('firebase-admin/database')
 const { v4: uuid } = require('uuid')
 
 initializeApp()
@@ -20,7 +20,7 @@ const productionDbUrl = 'https://agile-poker-junaid.europe-west1.firebasedatabas
 const UID_PREFIX = 'agile_'
 
 function db () {
-  return getDatabase(undefined, isEmulator ? emulatorDbUrl : productionDbUrl)
+  return getDatabaseWithUrl(isEmulator ? emulatorDbUrl : productionDbUrl)
 }
 const region = 'europe-west1'
 

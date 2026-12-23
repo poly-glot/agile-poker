@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterAll } from 'vitest'
-import { getDatabase } from 'firebase-admin/database'
+import { getDatabaseWithUrl } from 'firebase-admin/database'
 import { getApp, deleteApp } from 'firebase-admin/app'
 import functionsTest from 'firebase-functions-test'
 import { login, createRoom, cleanup } from './poker.js'
@@ -94,12 +94,12 @@ describe('Firebase Cloud functions', () => {
       testData[`storyPoints/${yearMonthDay}/DA761233-ED42-11CE-BACD-00AA0057C125/userY`] = 5
       testData[`storyPoints/${yearMonthDay}/DA761233-ED42-11CE-BACD-00AA0057C125/userZ`] = 8
 
-      await getDatabase(undefined, DATABASE_URL).ref().update(testData)
+      await getDatabaseWithUrl(DATABASE_URL).ref().update(testData)
     })
 
     it('Should remove all historic data except today', async () => {
       await cleanupFunction({})
-      const snapshot = await getDatabase(undefined, DATABASE_URL).ref('storyPoints').get()
+      const snapshot = await getDatabaseWithUrl(DATABASE_URL).ref('storyPoints').get()
       const data = snapshot.val()
       const keys = Object.keys(data)
 
